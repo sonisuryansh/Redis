@@ -1,0 +1,49 @@
+#  services:
+#   redis:
+#     immage: redis:7-alpine
+#     container_name: surya-redis
+#     ports:
+#       -"6379:6379"
+#     commands: ["redis-server", "--appendonly", "yes"]
+#     volumes:
+#       -redis-data:/data
+
+
+#   mongodb:
+#     image: mongo:7
+#     container_name: surya-mongo
+#     ports:
+#       - "27017:27017"
+#     environment:
+#       MONGO_INITDB_DATABASE: surya_redis
+#     volumes:
+#       - mongo-data:/data/db
+
+#   volumes:
+#     redis-data: 
+#     mongo-data:
+
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: surya-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+
+  mongodb:
+    image: mongo:7
+    container_name: surya-mongo
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: surya_redis
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  redis-data:
+  mongo-data:
